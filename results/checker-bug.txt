@@ -1,0 +1,75 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< mn.edu.must.sqat:lab12-fsm >---------------------
+[INFO] Building lab12-fsm 1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ lab12-fsm ---
+[INFO] skip non existing resourceDirectory /home/bambar/lab12/lab12-fsm/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ lab12-fsm ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ lab12-fsm ---
+[INFO] skip non existing resourceDirectory /home/bambar/lab12/lab12-fsm/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ lab12-fsm ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 2 source files with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ lab12-fsm ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running mn.edu.must.sqat.ExplorerTest
+Гүн 0: 1 дараалал x 3 эхлэл, зөрчилтэй 0
+Гүн 1: 4 дараалал x 3 эхлэл, зөрчилтэй 0
+Гүн 2: 16 дараалал x 3 эхлэл, зөрчилтэй 1
+Гүн 3: 64 дараалал x 3 эхлэл, зөрчилтэй 7
+Гүн 4: 256 дараалал x 3 эхлэл, зөрчилтэй 35
+Гүн 5: 1024 дараалал x 3 эхлэл, зөрчилтэй 153
+==== Bounded model checker (гүн 0..5) ====
+Шалгасан нийт гүйцэтгэл: 4095 (хоосон дарааллыг тоолохгүй бол 4092)
+Зөрчилтэй дараалал: 196
+Хамгийн богино сөрөг жишээ: эхний бохь=1, дараалал=[insertCoin, turnCrank] (урт 2) -> state=SOLD_OUT, hasCoin=true, gumballs=0; зөрчигдсөн: [I3 (hasCoin <=> READY)]
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.061 s <<< FAILURE! -- in mn.edu.must.sqat.ExplorerTest
+[ERROR] mn.edu.must.sqat.ExplorerTest.allSequencesUpToDepth5_keepInvariants -- Time elapsed: 0.042 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Инвариант зөрчигдлөө. Хамгийн богино сөрөг жишээ: эхний бохь=1, дараалал=[insertCoin, turnCrank] (урт 2) -> state=SOLD_OUT, hasCoin=true, gumballs=0; зөрчигдсөн: [I3 (hasCoin <=> READY)] ==> expected: <0> but was: <196>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:166)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:664)
+	at mn.edu.must.sqat.ExplorerTest.allSequencesUpToDepth5_keepInvariants(ExplorerTest.java:97)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   ExplorerTest.allSequencesUpToDepth5_keepInvariants:97 Инвариант зөрчигдлөө. Хамгийн богино сөрөг жишээ: эхний бохь=1, дараалал=[insertCoin, turnCrank] (урт 2) -> state=SOLD_OUT, hasCoin=true, gumballs=0; зөрчигдсөн: [I3 (hasCoin <=> READY)] ==> expected: <0> but was: <196>
+[INFO] 
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.641 s
+[INFO] Finished at: 2026-12-06T23:12:31+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project lab12-fsm: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /home/bambar/lab12/lab12-fsm/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
