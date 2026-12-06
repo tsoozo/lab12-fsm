@@ -48,3 +48,28 @@ stateDiagram-v2
 Тайлбар: дурын төлөвт `refill(n)` [n <= 0] нь өөрчлөлтгүй, `false` буцаана (диаграмд оруулаагүй, хүснэгтэд тусад нь тэмдэглэнэ).
 
 Шилжилтийн тоо: IDLE 4 + READY 5 + SOLD_OUT 4 = **13** (+ эхлэлийн 2).
+
+## Хэсэг B: Шилжилтийн 100% хамралттай тестүүд
+
+| № | Эх төлөв | Event | Guard | Очих төлөв | Тестийн нэр |
+|---|---|---|---|---|---|
+| E1 | [*] | new GumballMachine(n) | n > 0 | IDLE | `init_positive_toIdle` |
+| E2 | [*] | new GumballMachine(n) | n == 0 | SOLD_OUT | `init_zero_toSoldOut` |
+| 1 | IDLE | insertCoin | — | READY | `t01_idle_insertCoin_toReady` |
+| 2 | IDLE | ejectCoin | — | IDLE (false) | `t02_idle_ejectCoin_ignored` |
+| 3 | IDLE | turnCrank | — | IDLE (false) | `t03_idle_turnCrank_ignored` |
+| 4 | IDLE | refill(n) | n > 0 | IDLE | `t04_idle_refill_staysIdle` |
+| 5 | READY | insertCoin | — | READY (false) | `t05_ready_insertCoin_ignored` |
+| 6 | READY | ejectCoin | — | IDLE | `t06_ready_ejectCoin_toIdle` |
+| 7 | READY | turnCrank | gumballs > 1 | IDLE | `t07_ready_turnCrank_manyLeft_toIdle` |
+| 8 | READY | turnCrank | gumballs == 1 | SOLD_OUT | `t08_ready_turnCrank_lastOne_toSoldOut` |
+| 9 | READY | refill(n) | n > 0 | READY | `t09_ready_refill_staysReady` |
+| 10 | SOLD_OUT | insertCoin | — | SOLD_OUT (false) | `t10_soldOut_insertCoin_rejected` |
+| 11 | SOLD_OUT | ejectCoin | — | SOLD_OUT (false) | `t11_soldOut_ejectCoin_ignored` |
+| 12 | SOLD_OUT | turnCrank | — | SOLD_OUT (false) | `t12_soldOut_turnCrank_ignored` |
+| 13 | SOLD_OUT | refill(n) | n > 0 | IDLE | `t13_soldOut_refill_toIdle` |
+| + | дурын | refill(n) | n <= 0 | өөрчлөлтгүй (false) | `t14_any_refillNonPositive_noChange` |
+
+Үр дүн (`results/mvn-test-B.txt`): **Tests run: 16, Failures: 0, Errors: 0, Skipped: 0** — BUILD SUCCESS.
+
+**Юу батлав / юу баталж чадсангүй:** Тестүүд ногоон байгаа нь спецификацийн 13 шилжилт (+ эхлэлийн 2) бүр нэг удаа ажиллаж, тухайн тохиолдолд зөв төлөв рүү очиж, зөв утга буцааж, үлдэгдэл/dispensed-ийг зөв өөрчилж байгааг баталж байна. Гэхдээ тест бүр шинэ машинаас эхэлсэн ганц богино дарааллыг, зөвхөн бидний сонгосон талбаруудаар шалгадаг. Иймээс шилжилтүүдийг дараалуулан хослуулахад үүсэх төлөвүүд болон I1–I3 инвариантууд БҮХ дараалал дээр үнэн эсэхийг баталж чадахгүй — assert хийгээгүй талбарт нуугдсан алдаа үлдэж болно.
